@@ -1,0 +1,46 @@
+services:
+  vault:
+    image: ghcr.io/appjail-makejails/vault:15.1
+    restart: unless-stopped
+    ports:
+      - 8200:8200/tcp
+    volumes:
+      - /containers/vault/vault_file:/vault/file
+      - /containers/vault/vault_logs:/vault/logs
+    environment:
+      VAULT_DEV_ROOT_TOKEN_ID: ""
+      PGID: "1000"
+      PUID: "1000"
+      UMASK: "0022"
+x-daemonless:
+  title: Vault
+  description: Vault is a tool for securely accessing secrets. A secret is anything that you want to tightly control access to, such as API keys, passwords, certificates, and more. Vault provides a unified interface to any secret, while providing tight access control and recording a detailed audit log.
+  category: Security
+  upstream_url: https://github.com/hashicorp/vault
+  web_url: https://www.vaultproject.io/
+  appjail: true
+  docs:
+    ports:
+      "8200": Web UI
+    volumes:
+      /vault/file:
+        desc: Persistent storage
+        level: primary
+      /vault/logs:
+        desc: Audit logs
+        level: primary
+    env:
+      VAULT_DEV_ROOT_TOKEN_ID:
+        desc: Root token ID for development mode. Without it, vault generates a random token printed in the logs
+        type: secret
+        level: primary
+        format: hex
+      PGID:
+        desc: Equivalent to `PUID` but for the Process Group ID.
+        level: advanced
+      PUID:
+        desc: Process User ID for the container's main process, allowing you to match the owner of files written to mounted host volumes to your host system's user. Writable volumes are changed based on this environment variable.
+        level: advanced
+      UMASK:
+        desc: Override default umask setting.
+        level: advanced
