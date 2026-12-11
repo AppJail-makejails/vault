@@ -4,7 +4,7 @@ Vault is a tool for securely accessing secrets. A secret is anything that you wa
 
 developer.hashicorp.com/vault
 
-<img src="https://camo.githubusercontent.com/2b69c33ac7e9cbe082e3bac66eea6346cc0804c8995e7d799067f0fc29bcba7e/68747470733a2f2f7777772e6861736869636f72702e636f6d2f5f6e6578742f7374617469632f6d656469612f7661756c745f6f6e2d6461726b2e39373739326636342e737667" width="30%" height="auto" alt="Vault logo">
+<img src="https://raw.githubusercontent.com/hashicorp/vault/main/ui/public/favicon.png" width="30%" height="auto" alt="Vault logo">
 
 ## How to use this Makejail
 
