@@ -1,6 +1,6 @@
 services:
   vault:
-    image: ghcr.io/appjail-makejails/vault:15.1
+    image: ghcr.io/appjail-makejails/vault:15.2
     restart: unless-stopped
     ports:
       - 8200:8200/tcp
